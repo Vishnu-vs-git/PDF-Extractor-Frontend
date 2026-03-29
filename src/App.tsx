@@ -1,11 +1,23 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import Signup from "./pages/SignUp"
+import Login from "./pages/Login"
+import Header from "./pages/Header"
+import Home from "./pages/LandingPage"
 
 
 function App() {
   
   return (
-   <div>
-    <h1 className="bg-amber-800">PDF Extractor</h1>
-   </div>
+  <BrowserRouter>
+  <Header />
+   <Routes>
+   
+
+    <Route path="/" element={<Home />} />
+     <Route path="/signup" element={<Signup/>}/>
+     <Route path="/login" element={<Login/>}/>
+   </Routes>
+  </BrowserRouter>
   )
 }
 
