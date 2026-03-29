@@ -1,0 +1,8 @@
+import { apiClient } from "../api-client/axios";
+import { AuthRoutes } from "../constants/routes/authRoutes";
+import type { SignupForm } from "../utils/validators";
+
+
+export const authService = {
+  signUp: (payload :SignupForm) => apiClient.post(AuthRoutes.userSignup,payload,{})
+}
