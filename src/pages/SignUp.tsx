@@ -6,6 +6,7 @@ import {
   type SignupForm
 } from "../utils/validators";
 import { authService } from "../services/authServices";
+import Swal from "sweetalert2";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -47,10 +48,15 @@ export default function Signup() {
 
     try {
       const result = await authService.signUp(form);
+        Swal.fire({
+  icon: "success",
+  title: "Success!",
+  text: "Signup completed successfully.Please Login...",
+});
       if (result) navigate("/login");
     } catch (err: unknown) {
       if (err instanceof Error) {
-        alert(err.message);
+        console.log(err)
       } else {
         alert("Something went wrong");
       }

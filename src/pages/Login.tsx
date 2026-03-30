@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { type LoginErrors, validateLogin } from "../utils/validators";
 import { authService } from "../services/authServices";
+import Swal from "sweetalert2";
+import { AxiosError } from "axios";
 
 export interface LoginForm {
   email: string;
@@ -46,10 +48,16 @@ export default function Login() {
 
     try {
       const result = await authService.login(form);
+      console.log("result is",result)
+      Swal.fire({
+        icon: "success",
+        title:"Success!",
+        text: "User Login Successful"
+      })
       if (result) navigate("/dashboard");
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        alert(err.message);
+      if (err instanceof AxiosError) {
+         console.log(err)
       } else {
         alert("Something went wrong");
       }
