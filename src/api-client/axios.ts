@@ -1,7 +1,8 @@
 import axios from "axios";
+import Swal from "sweetalert2";
 
 export const apiClient = axios.create({
-  baseURL: import.meta.env.BACK_END_URL,
+  baseURL: import.meta.env.VITE_BACKEND_URL,
   withCredentials :true
 })
 
@@ -10,7 +11,11 @@ apiClient.interceptors.response.use(
   (error) => {
     const status= error.response?.status;
     const message = error?.response?.data?.message || "Something went wrong";
-    console.log(message)
+    Swal.fire({
+      icon: "error",
+  title: "Error!",
+  text: message||"Something went wrong",
+    })
     if(error.config?.skipAuthToast){
       return Promise.reject(error)
     }
