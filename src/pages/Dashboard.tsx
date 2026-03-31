@@ -1,15 +1,15 @@
 // Dashboard.tsx
-import { useNavigate } from "react-router-dom";
-import { authService } from "../services/authServices";
+// import { useNavigate } from "react-router-dom";
+// import { authService } from "../services/authServices";
 import UploadPage from "./UploadPDF";
 
 export default function Dashboard() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    await authService.logout();
-    navigate("/login");
-  };
+  // const handleLogout = async () => {
+  //   await authService.logout();
+  //   navigate("/login");
+  // };
 
   return (
     <div
@@ -107,7 +107,7 @@ export default function Dashboard() {
         </div>
 
         {/* Right — Logout */}
-        <button
+        {/* <button
           onClick={handleLogout}
           className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium"
           style={{
@@ -147,7 +147,7 @@ export default function Dashboard() {
             <line x1="21" y1="12" x2="9" y2="12" />
           </svg>
           Sign Out
-        </button>
+        </button> */}
       </div>
 
       {/* ── Main content ── */}
