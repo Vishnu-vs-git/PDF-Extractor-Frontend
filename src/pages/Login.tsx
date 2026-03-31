@@ -4,6 +4,8 @@ import { type LoginErrors, validateLogin } from "../utils/validators";
 import { authService } from "../services/authServices";
 import Swal from "sweetalert2";
 import { AxiosError } from "axios";
+import { useDispatch } from "react-redux";
+import { login } from "../slice/userSlice";
 
 export interface LoginForm {
   email: string;
@@ -15,6 +17,7 @@ export default function Login() {
 
   const [errors, setErrors] = useState<LoginErrors>({});
   const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const [form, setForm] = useState<LoginForm>({
     email: "",
@@ -48,7 +51,8 @@ export default function Login() {
 
     try {
       const result = await authService.login(form);
-      console.log("result is",result)
+      dispatch(login(result.data.data));
+      
       Swal.fire({
         icon: "success",
         title:"Success!",

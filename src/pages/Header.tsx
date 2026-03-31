@@ -1,7 +1,21 @@
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import type { RootState } from "../store/store";
+import { logout } from "../slice/userSlice";
+import { authService } from "../services/authServices";
 
 export default function Header() {
   const navigate = useNavigate();
+  const user = useSelector((state:RootState) => state.auth.user);
+  const dispatch = useDispatch()
+
+
+
+  const handleLogout = async () => {
+    dispatch(logout())
+    await authService.logout();
+    navigate("/login");
+  };
 
   return (
     <header
@@ -90,85 +104,69 @@ export default function Header() {
         </div>
 
         {/* ACTIONS */}
-        <div className="flex items-center gap-2">
+ <div className="flex items-center gap-3">
 
-          {/* Login — ghost style */}
-          <button
-            onClick={() => navigate("/login")}
-            className="relative px-5 py-2 text-sm font-medium rounded-lg"
-            style={{
-              color: "rgba(200,200,220,0.75)",
-              background: "transparent",
-              border: "1px solid transparent",
-              fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif",
-              letterSpacing: "0.01em",
-              transition: "all 0.2s ease",
-              cursor: "pointer",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "rgba(255,255,255,0.95)";
-              e.currentTarget.style.background = "rgba(255,255,255,0.05)";
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "rgba(200,200,220,0.75)";
-              e.currentTarget.style.background = "transparent";
-              e.currentTarget.style.borderColor = "transparent";
-            }}
-          >
-            Sign in
-          </button>
+  {user ? (
+    <>
+      {/* 👤 USER NAME */}
+      <div
+        className="px-4 py-2 rounded-lg text-sm"
+        style={{
+          background: "rgba(99,102,241,0.1)",
+          border: "1px solid rgba(99,102,241,0.2)",
+          color: "rgba(199,210,254,0.9)",
+          fontWeight: 500,
+        }}
+      >
+       <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-sm font-bold">
+  {user.name.charAt(0).toUpperCase()}
+</div>
+      </div>
 
-          {/* Divider */}
-          <div
-            className="w-px h-5 mx-1"
-            style={{ background: "rgba(255,255,255,0.08)" }}
-          />
+      {/* 🚪 LOGOUT */}
+      <button
+        onClick={handleLogout
 
-          {/* Get Started — premium CTA */}
-          <button
-            onClick={() => navigate("/signup")}
-            className="relative flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-semibold text-white overflow-hidden"
-            style={{
-              background:
-                "linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%)",
-              boxShadow:
-                "0 0 0 1px rgba(139,92,246,0.4), 0 4px 20px rgba(99,102,241,0.3), inset 0 1px 0 rgba(255,255,255,0.12)",
-              fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif",
-              letterSpacing: "0.01em",
-              transition: "all 0.22s ease",
-              cursor: "pointer",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.boxShadow =
-                "0 0 0 1px rgba(168,85,247,0.5), 0 6px 28px rgba(99,102,241,0.45), inset 0 1px 0 rgba(255,255,255,0.18)";
-              e.currentTarget.style.transform = "translateY(-1px)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.boxShadow =
-                "0 0 0 1px rgba(139,92,246,0.4), 0 4px 20px rgba(99,102,241,0.3), inset 0 1px 0 rgba(255,255,255,0.12)";
-              e.currentTarget.style.transform = "translateY(0)";
-            }}
-          >
-            {/* Shimmer overlay */}
-            <div
-              className="absolute inset-0 opacity-0 hover:opacity-100"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%)",
-                transition: "opacity 0.2s ease",
-              }}
-            />
-            <span className="relative">Get Started</span>
-            <span
-              className="relative text-xs"
-              style={{ color: "rgba(196,181,253,0.8)" }}
-            >
-              →
-            </span>
-          </button>
+        }
+        className="px-4 py-2 text-sm rounded-lg"
+        style={{
+          background: "rgba(239,68,68,0.1)",
+          border: "1px solid rgba(239,68,68,0.2)",
+          color: "rgba(252,165,165,0.9)",
+          transition: "all 0.2s ease",
+        }}
+      >
+        Logout
+      </button>
+    </>
+  ) : (
+    <>
+      {/* 🔐 LOGIN */}
+      <button
+        onClick={() => navigate("/login")}
+        className="px-5 py-2 text-sm rounded-lg"
+        style={{
+          color: "rgba(200,200,220,0.75)",
+        }}
+      >
+        Sign in
+      </button>
 
-        </div>
+      {/* 🚀 SIGNUP */}
+      <button
+        onClick={() => navigate("/signup")}
+        className="px-5 py-2 rounded-lg text-sm font-semibold text-white"
+        style={{
+          background:
+            "linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%)",
+        }}
+      >
+        Get Started →
+      </button>
+    </>
+  )}
+
+</div>
       </div>
     </header>
   );

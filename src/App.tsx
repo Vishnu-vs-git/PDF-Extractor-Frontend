@@ -5,6 +5,7 @@ import Header from "./pages/Header"
 import Home from "./pages/LandingPage"
 import ProtectedRoute from "./pages/ProtectedRoute"
 import Dashboard from "./pages/Dashboard"
+import PublicRoute from "./pages/PublicRoute"
 
 
 function App() {
@@ -15,9 +16,24 @@ function App() {
    <Routes>
    
 
-    <Route path="/" element={<Home />} />
-     <Route path="/signup" element={<Signup/>}/>
-     <Route path="/login" element={<Login/>}/>
+    <Route path="/" element={
+      <PublicRoute>
+
+        <Home />
+      </PublicRoute>
+      } />
+     <Route path="/signup" element={
+      <PublicRoute>
+
+        <Signup/>
+      </PublicRoute>
+      }/>
+     <Route path="/login" element={
+      <PublicRoute>
+
+        <Login/>
+      </PublicRoute>
+      }/>
      <Route path="/dashboard" element={
       
       <ProtectedRoute>

@@ -61,7 +61,7 @@ export const validateLogin = (form : LoginForm) => {
   if(!form.email){
     errors.email = "Email is required";
   }else if(!emailRegex.test(form.email)){
-    errors.password = "Invalid email format";
+    errors.email = "Invalid email format";
   }
 
    const passwordRegex =
